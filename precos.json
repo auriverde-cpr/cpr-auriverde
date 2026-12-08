@@ -1,16 +1,16 @@
 {
   "soja": {
-    "valor": "143,00",
-    "data": "30/11/2026"
+    "valor": "142,00",
+    "data": "04/12/2026"
   },
   "milho": {
     "valor": "57,00",
-    "data": "30/11/2026"
+    "data": "04/12/2026"
   },
   "fonte": "EPAGRI/Cepa - praca Extremo Oeste - Val. Mais Comum",
-  "atualizado_em": "2026-12-04",
+  "atualizado_em": "2026-12-08",
   "trigo": {
     "valor": "78,00",
-    "data": "30/11/2026"
+    "data": "04/12/2026"
   }
 }
