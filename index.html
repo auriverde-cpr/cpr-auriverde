@@ -260,7 +260,7 @@
 if(typeof pdfjsLib!=='undefined'){ try{ pdfjsLib.GlobalWorkerOptions.workerSrc='lib/pdf.worker.min.js'; }catch(e){} }
 
 /* VERSÃO DO APP — atualize esta ÚNICA linha (versão E data juntas) a cada publicação */
-const APP_VERSAO='v6.5 · 25/11/2026';
+const APP_VERSAO='v6.6 · 14/12/2026';
 document.getElementById('appver').textContent=APP_VERSAO;
 const cfg={tipo:null,cultura:null,safra_tipo:null,anuente:null};
 const LABELS={
@@ -544,6 +544,10 @@ function buildFields(){
       <div class="fld"><label class="flab">CPF</label><input class="f" id="cpf1" inputmode="numeric" placeholder="000.000.000-00"></div>
       <div class="fld"><label class="flab">Inscrição estadual</label><input class="f" id="ie1" placeholder="IE produtor rural"></div>
     </div>
+    <div class="grid2">
+      <div class="fld"><label class="flab">Filiação — nome do pai</label><input class="f" id="filiacao_pai1" placeholder="nome do pai"></div>
+      <div class="fld"><label class="flab">Filiação — nome da mãe</label><input class="f" id="filiacao_mae1" placeholder="nome da mãe"></div>
+    </div>
     ${ecEmit==='casado'?`<div class="fld full" style="margin-top:4px"><label class="flab">Regime de bens</label>
         <select class="f" id="regime" onchange="toggleRegimeOutro()">
           <option value="">selecione o regime...</option>
@@ -567,13 +571,17 @@ function buildFields(){
       <div class="fld full"><label class="flab">Nome completo</label><input class="f" id="nome2" placeholder="nome do cônjuge"></div>
       <div class="grid3"><div class="fld"><label class="flab">Profissão</label><input class="f" id="prof2" value="agropecuarista" placeholder="ex.: agropecuarista"></div>
       <div class="fld"><label class="flab">RG</label><input class="f" id="rg2" placeholder="RG"></div>
-      <div class="fld"><label class="flab">CPF</label><input class="f" id="cpf2" inputmode="numeric" placeholder="000.000.000-00"></div></div></fieldset>`;
+      <div class="fld"><label class="flab">CPF</label><input class="f" id="cpf2" inputmode="numeric" placeholder="000.000.000-00"></div></div>
+      <div class="grid2">
+      <div class="fld"><label class="flab">Filiação — nome do pai</label><input class="f" id="filiacao_pai2" placeholder="nome do pai"></div>
+      <div class="fld"><label class="flab">Filiação — nome da mãe</label><input class="f" id="filiacao_mae2" placeholder="nome da mãe"></div></div></fieldset>`;
   }
 
   h+=`<fieldset><legend>Endereço e contato</legend>
     <div class="fld full"><label class="flab">Endereço (linha/localidade)</label><input class="f" id="endereco" placeholder="ex.: Linha São José, interior"></div>
     <div class="grid2"><div class="fld"><label class="flab">Município/UF</label><input class="f" id="municipio_res" placeholder="Município/UF"></div>
-    <div class="fld"><label class="flab">Telefone (DDD + número)</label><input class="f" id="telefone" inputmode="numeric" placeholder="(49) 99999-9999"></div></div></fieldset>`;
+    <div class="fld"><label class="flab">Telefone (DDD + número)</label><input class="f" id="telefone" inputmode="numeric" placeholder="(49) 99999-9999"></div></div>
+    <div class="fld full"><label class="flab">Endereço eletrônico (e-mail) <span style="font-weight:400;color:var(--muted)">(opcional)</span></label><input class="f" id="email" type="email" placeholder="ex.: nome@email.com"></div></fieldset>`;
 
   // (Os blocos "Representante da Credora" foram movidos para logo após a Identificação — ver acima.)
 
@@ -775,6 +783,10 @@ function civilSpan(ecivil,fem){
 }
 function fvCivil(ecivilId,fem){ return civilSpan(gv(ecivilId),fem); }
 function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+/* Filiação (nome do pai e nome da mãe) de uma pessoa, com flexão filho/filha. */
+function filiacaoTxt(paiId,maeId,fem){ return `${fem?'filha':'filho'} de ${fv(paiId,'nome do pai')} e de ${fv(maeId,'nome da mãe')}`; }
+/* Endereço eletrônico (opcional): só aparece se preenchido. */
+function emailTxt(id){ const v=gv(id||'email'); return v ? `, endereço eletrônico <span class="fillv lc">${esc(v)}</span>` : ''; }
 /* Endereço do representante da CREDORA (gerente): sem "Rua" fixo (o logradouro já vem completo);
    omite o número quando vazio e o bairro quando vazio. */
 function enderecoGerenteTxt(){
@@ -1302,9 +1314,9 @@ function render(){
   // ---- preâmbulo emitentes ----
   let emit;
   if(ecEmit==='casado'){
-    emit=`${fv('nome1','nome do 1º emitente')}, ${sxEmit==='m'?'brasileira':'brasileiro'}, ${sxEmit==='m'?'casada':'casado'} sob o regime de ${fvRegime()}, ${fvLc('prof1','profissão')}, ${sxEmit==='m'?'portadora':'portador'} da Cédula de Identidade RG nº ${fv('rg1','RG')}, ${sxEmit==='m'?'inscrita':'inscrito'} no CPF sob o nº ${fv('cpf1','CPF')}, inscrição estadual de produtor rural nº ${fv('ie1','IE')}, e ${sxEmit==='m'?'seu esposo':'sua esposa'} ${fv('nome2','nome do cônjuge')}, ${sxEmit==='m'?'brasileiro, casado':'brasileira, casada'}, ${fvLc('prof2','profissão')}, ${sxEmit==='m'?'portador':'portadora'} da Cédula de Identidade RG nº ${fv('rg2','RG')}, ${sxEmit==='m'?'inscrito':'inscrita'} no CPF sob o nº ${fv('cpf2','CPF')}, ambos residentes e domiciliados na ${fv('endereco','endereço')}, no Município de ${fv('municipio_res','Município/UF')}, telefone ${fv('telefone','telefone')}`;
+    emit=`${fv('nome1','nome do 1º emitente')}, ${sxEmit==='m'?'brasileira':'brasileiro'}, ${sxEmit==='m'?'casada':'casado'} sob o regime de ${fvRegime()}, ${fvLc('prof1','profissão')}, ${filiacaoTxt('filiacao_pai1','filiacao_mae1',sxEmit==='m')}, ${sxEmit==='m'?'portadora':'portador'} da Cédula de Identidade RG nº ${fv('rg1','RG')}, ${sxEmit==='m'?'inscrita':'inscrito'} no CPF sob o nº ${fv('cpf1','CPF')}, inscrição estadual de produtor rural nº ${fv('ie1','IE')}, e ${sxEmit==='m'?'seu esposo':'sua esposa'} ${fv('nome2','nome do cônjuge')}, ${sxEmit==='m'?'brasileiro, casado':'brasileira, casada'}, ${fvLc('prof2','profissão')}, ${filiacaoTxt('filiacao_pai2','filiacao_mae2',sxEmit!=='m')}, ${sxEmit==='m'?'portador':'portadora'} da Cédula de Identidade RG nº ${fv('rg2','RG')}, ${sxEmit==='m'?'inscrito':'inscrita'} no CPF sob o nº ${fv('cpf2','CPF')}, ambos residentes e domiciliados na ${fv('endereco','endereço')}, no Município de ${fv('municipio_res','Município/UF')}, telefone ${fv('telefone','telefone')}${emailTxt()}`;
   } else {
-    emit=`${fv('nome1','nome do emitente')}, ${E.nac}, ${fvCivil('ec_emit',E.fem)}, ${fvLc('prof1','profissão')}, ${E.portador} da Cédula de Identidade RG nº ${fv('rg1','RG')}, ${E.inscrito} no CPF sob o nº ${fv('cpf1','CPF')}, inscrição estadual de produtor rural nº ${fv('ie1','IE')}, ${E.domic} na ${fv('endereco','endereço')}, no Município de ${fv('municipio_res','Município/UF')}, telefone ${fv('telefone','telefone')}`;
+    emit=`${fv('nome1','nome do emitente')}, ${E.nac}, ${fvCivil('ec_emit',E.fem)}, ${fvLc('prof1','profissão')}, ${filiacaoTxt('filiacao_pai1','filiacao_mae1',E.fem)}, ${E.portador} da Cédula de Identidade RG nº ${fv('rg1','RG')}, ${E.inscrito} no CPF sob o nº ${fv('cpf1','CPF')}, inscrição estadual de produtor rural nº ${fv('ie1','IE')}, ${E.domic} na ${fv('endereco','endereço')}, no Município de ${fv('municipio_res','Município/UF')}, telefone ${fv('telefone','telefone')}${emailTxt()}`;
   }
 
   // ---- bloco anuente no item 1.2 ----
@@ -1461,9 +1473,9 @@ function renderFinanceira(){
   // preâmbulo emitentes
   let emit;
   if(ecEmit==='casado'){
-    emit=`${fv('nome1','nome do 1º emitente')}, ${sxEmit==='m'?'brasileira':'brasileiro'}, ${sxEmit==='m'?'casada':'casado'} sob o regime de ${fvRegime()}, ${fvLc('prof1','profissão')}, ${sxEmit==='m'?'portadora':'portador'} da Cédula de Identidade RG nº ${fv('rg1','RG')}, ${sxEmit==='m'?'inscrita':'inscrito'} no CPF sob o nº ${fv('cpf1','CPF')}, inscrição estadual de produtor rural nº ${fv('ie1','IE')}, e ${sxEmit==='m'?'seu esposo':'sua esposa'} ${fv('nome2','nome do cônjuge')}, ${sxEmit==='m'?'brasileiro, casado':'brasileira, casada'}, ${fvLc('prof2','profissão')}, ${sxEmit==='m'?'portador':'portadora'} da Cédula de Identidade RG nº ${fv('rg2','RG')}, ${sxEmit==='m'?'inscrito':'inscrita'} no CPF sob o nº ${fv('cpf2','CPF')}, ambos residentes e domiciliados na ${fv('endereco','endereço')}, no Município de ${fv('municipio_res','Município/UF')}, telefone ${fv('telefone','telefone')}`;
+    emit=`${fv('nome1','nome do 1º emitente')}, ${sxEmit==='m'?'brasileira':'brasileiro'}, ${sxEmit==='m'?'casada':'casado'} sob o regime de ${fvRegime()}, ${fvLc('prof1','profissão')}, ${filiacaoTxt('filiacao_pai1','filiacao_mae1',sxEmit==='m')}, ${sxEmit==='m'?'portadora':'portador'} da Cédula de Identidade RG nº ${fv('rg1','RG')}, ${sxEmit==='m'?'inscrita':'inscrito'} no CPF sob o nº ${fv('cpf1','CPF')}, inscrição estadual de produtor rural nº ${fv('ie1','IE')}, e ${sxEmit==='m'?'seu esposo':'sua esposa'} ${fv('nome2','nome do cônjuge')}, ${sxEmit==='m'?'brasileiro, casado':'brasileira, casada'}, ${fvLc('prof2','profissão')}, ${filiacaoTxt('filiacao_pai2','filiacao_mae2',sxEmit!=='m')}, ${sxEmit==='m'?'portador':'portadora'} da Cédula de Identidade RG nº ${fv('rg2','RG')}, ${sxEmit==='m'?'inscrito':'inscrita'} no CPF sob o nº ${fv('cpf2','CPF')}, ambos residentes e domiciliados na ${fv('endereco','endereço')}, no Município de ${fv('municipio_res','Município/UF')}, telefone ${fv('telefone','telefone')}${emailTxt()}`;
   } else {
-    emit=`${fv('nome1','nome do emitente')}, ${E.nac}, ${fvCivil('ec_emit',E.fem)}, ${fvLc('prof1','profissão')}, ${E.portador} da Cédula de Identidade RG nº ${fv('rg1','RG')}, ${E.inscrito} no CPF sob o nº ${fv('cpf1','CPF')}, inscrição estadual de produtor rural nº ${fv('ie1','IE')}, ${E.domic} na ${fv('endereco','endereço')}, no Município de ${fv('municipio_res','Município/UF')}, telefone ${fv('telefone','telefone')}`;
+    emit=`${fv('nome1','nome do emitente')}, ${E.nac}, ${fvCivil('ec_emit',E.fem)}, ${fvLc('prof1','profissão')}, ${filiacaoTxt('filiacao_pai1','filiacao_mae1',E.fem)}, ${E.portador} da Cédula de Identidade RG nº ${fv('rg1','RG')}, ${E.inscrito} no CPF sob o nº ${fv('cpf1','CPF')}, inscrição estadual de produtor rural nº ${fv('ie1','IE')}, ${E.domic} na ${fv('endereco','endereço')}, no Município de ${fv('municipio_res','Município/UF')}, telefone ${fv('telefone','telefone')}${emailTxt()}`;
   }
 
   // bloco anuente no item 1.2
@@ -1500,7 +1512,7 @@ function renderFinanceira(){
     <tr><td class="lab">15. Juros remuneratórios</td><td>${taxaPct} ao mês (equivalente a ${cetAnual} ao ano), capitalizados mensalmente (juros compostos), pelo prazo de ${prazoMes} meses entre o desembolso e o vencimento, totalizando ${jurosSpan}, na forma da Cláusula Quarta.</td></tr>
     <tr><td class="lab">16. Montante final devido no vencimento</td><td>${totalFull}, correspondente ao valor líquido desembolsado (item 13) acrescido dos juros remuneratórios (item 15).</td></tr>
     <tr><td class="lab">17. Vencimento</td><td>${dataBRField('vencimento','data')}.</td></tr>
-    <tr><td class="lab">18. Forma de liquidação</td><td>Exclusivamente <b>FINANCEIRA</b>, em moeda corrente nacional, sem obrigação de entrega física do produto.</td></tr>
+    <tr><td class="lab">18. Forma e local de liquidação</td><td>Exclusivamente <b>FINANCEIRA</b>, em moeda corrente nacional, sem obrigação de entrega física do produto. O pagamento será realizado na sede (matriz) da <b>CREDORA</b>, situada na Rua Moura Brasil, nº 791, no Município de Cunha Porã/SC, facultado o pagamento, alternativamente, em qualquer das filiais da <b>CREDORA</b> por ela indicada, na forma do item 1.5 e da Cláusula Quinta.</td></tr>
     <tr><td class="lab">19. Garantia</td><td>Penhor agrícola de primeiro grau sobre a lavoura e a produção de ${produto} da área identificada nos itens 7 e 8.</td></tr>
     <tr><td class="lab">20. Encargos moratórios</td><td>Juros de mora de 1% ao mês; correção monetária pelo INPC; multa não compensatória de 2% (dois por cento).</td></tr>
     <tr><td class="lab">21. Registro do título</td><td>Entidade autorizada pelo Banco Central do Brasil, em até 30 (trinta) dias úteis da emissão.</td></tr>
@@ -1520,6 +1532,7 @@ function renderFinanceira(){
   <p class="cl">1.2. <b>Local onde será desenvolvido o produto rural</b> (art. 3º, IV, da Lei nº 8.929/1994): ${prodFem?'a':'o'} ${produto} ${prodFem?'referenciada':'referenciado'} nesta Cédula será ${prodFem?'cultivada':'cultivado'} ${nImoveis>1?'nos imóveis rurais descritos':'no imóvel rural descrito'} na Cláusula Sétima, com área total de ${imoveisQtdHa('area_total')} hectares, dos quais ${imoveisQtdHa('area_cult')} hectares correspondem à área efetivamente cultivada e vinculada a esta Cédula${anu12}.</p>
   <p class="cl">1.3. <b>Especificações de qualidade</b>: ${specsQualidade()}.</p>
   <p class="cl">1.4. Esta Cédula é emitida com <b>liquidação exclusivamente financeira</b>, nos termos do art. 4º-A da Lei nº 8.929/1994, de modo que a obrigação ${E.de} <b>${EM}</b> consiste em pagamento em dinheiro, e não em entrega física do produto, servindo a descrição do produto, da safra, da área e da quantidade como referencial de apuração do valor devido.</p>
+  <p class="cl">1.5. O local de pagamento para a liquidação desta Cédula será a sede (matriz) da <b>CREDORA</b>, situada na Rua Moura Brasil, nº 791, no Município de Cunha Porã/SC, facultado o pagamento, alternativamente, em qualquer das filiais da <b>CREDORA</b> por ela indicada, na forma prevista na Cláusula Quinta (item 5.1).</p>
 
   <div class="cl-h">CLÁUSULA SEGUNDA – DO PREÇO DE REFERÊNCIA, DA INSTITUIÇÃO RESPONSÁVEL PELA APURAÇÃO E DOS CRITÉRIOS DE OBTENÇÃO DO VALOR DE LIQUIDAÇÃO</div>
   <p class="cl">2.1. <b>Instituição de referência</b>: as partes elegem, como instituição responsável pela apuração e divulgação do preço do produto, a <b>EPAGRI – Empresa de Pesquisa Agropecuária e Extensão Rural de Santa Catarina</b>, por intermédio do seu Centro de Socioeconomia e Planejamento Agrícola (Epagri/Cepa), instituição pública estadual de reconhecida idoneidade, que realiza levantamento de preços agrícolas em praças do Estado de Santa Catarina, com atualização diária e divulgação pública e gratuita no endereço eletrônico cepa.epagri.sc.gov.br, atendendo ao disposto no art. 4º-A, incisos I e II, da Lei nº 8.929/1994.</p>
@@ -1759,6 +1772,7 @@ function camposFaltandoEls(){
     if(el.closest('.hidden')) return;                                         // ignora campos ocultos (ex.: cônjuge do condômino solteiro)
     if(el.id==='an_data_arr') return;                                         // data do arrendamento é opcional
     if(el.id==='end_num') return;                                            // nº do endereço do gerente é opcional (sai "S/N" quando vazio)
+    if(el.id==='email') return;                                              // e-mail do emitente é opcional
     if(/_outro$/.test(el.id)){ const selId=el.id.slice(0,-6); if(document.getElementById(selId)?.value!=='outro') return; } // campo "outro" do regime: só quando o regime = "outro"
     if(/^(?:ccir|cod_ccir)(?:_\d+)?$/.test(el.id)) return;                    // CCIR: validado em conjunto (ao menos um — número OU código), logo abaixo
     let vazio = !el.value.trim();
