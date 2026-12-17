@@ -125,9 +125,10 @@ async function main(){
 }
 
 main().catch(e => {
-  // NÃO falha o workflow: mantém o precos.json atual e apenas avisa (sem e-mail de erro).
-  // O aviso aparece como "warning" na aba Actions; o app usa o último preço conhecido.
-  console.log(`::warning title=EPAGRI indisponível::precos.json NÃO foi atualizado nesta execução — ${e.message}. Mantido o último preço conhecido.`);
-  console.error('AVISO:', e.message);
-  process.exit(0);
+  // Falha real (após as TENTATIVAS de download): FALHA o workflow de propósito,
+  // para o GitHub enviar o e-mail de aviso. Assim você fica sabendo quando o preço
+  // não atualizou. O app continua funcionando com o último preço conhecido.
+  console.error('ERRO:', e.message);
+  console.log(`::error title=EPAGRI indisponível::precos.json NÃO foi atualizado — ${e.message}. Rode novamente mais tarde ou atualize o preço manualmente.`);
+  process.exit(1);
 });
