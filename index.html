@@ -260,7 +260,7 @@
 if(typeof pdfjsLib!=='undefined'){ try{ pdfjsLib.GlobalWorkerOptions.workerSrc='lib/pdf.worker.min.js'; }catch(e){} }
 
 /* VERSÃO DO APP — atualize esta ÚNICA linha (versão E data juntas) a cada publicação */
-const APP_VERSAO='v6.6 · 14/12/2026';
+const APP_VERSAO='v6.7 · 18/12/2026';
 document.getElementById('appver').textContent=APP_VERSAO;
 const cfg={tipo:null,cultura:null,safra_tipo:null,anuente:null};
 const LABELS={
@@ -1344,7 +1344,7 @@ function render(){
     <tr><td class="lab">1. Denominação</td><td>Cédula de Produto Rural (CPR), com liquidação <b>FÍSICA</b>, emitida na forma da Lei nº 8.929/1994.</td></tr>
     <tr><td class="lab">2. Número / emissão</td><td>Nº ${numCPR()}. Cunha Porã/SC, ${emissaoSpan()} de ${anoTxt()}.</td></tr>
     <tr><td class="lab">3. ${E.plural?'Emitentes':'Emitente'}</td><td>${gv('nome1')?`<span class="fillv">${esc(gv('nome1'))}</span>`:'<span class="emptyv">[nome]</span>'}, CPF nº ${fv('cpf1','CPF')}${ecEmit==='casado'?((gv('nome2')?` e <span class="fillv">${esc(gv('nome2'))}</span>`:' e <span class="emptyv">[cônjuge]</span>')+', CPF nº '+fv('cpf2','CPF')):''}, ${E.plural?'qualificados':E.qualif} no preâmbulo.</td></tr>
-    <tr><td class="lab">4. Credora</td><td>COOPERATIVA REGIONAL AURIVERDE, CNPJ nº 83.731.927/0001-29.</td></tr>
+    <tr><td class="lab">4. Credora</td><td>COOPERATIVA REGIONAL AURIVERDE, de nacionalidade brasileira, CNPJ nº 83.731.927/0001-29.</td></tr>
     <tr><td class="lab">5. Produto rural</td><td><b>${produto.toUpperCase()}</b> em grão (industrial), a granel, safra ${fv('safra','safra')}, no padrão de qualidade descrito no item 1.3.</td></tr>
     <tr><td class="lab">6. Quantidade a entregar</td><td>${gv('qtde_kg')?`<span class="fillv lc">${esc(gv('qtde_kg'))}</span>`:'<span class="emptyv">[kg]</span>'}, equivalentes a ${fv('qtde_sacas','sacas')} sacas de 60 kg.</td></tr>
     <tr><td class="lab">7. Local de produção</td><td>${imoveisItem7()}</td></tr>
@@ -1366,7 +1366,7 @@ function render(){
 
   <p class="cl pg-break"><b>${E.plural?'EMITENTES':'EMITENTE'}:</b> ${emit}.</p>
 
-  <p class="cl"><b>CREDORA: COOPERATIVA REGIONAL AURIVERDE</b>, pessoa jurídica de direito privado, inscrita no CNPJ/MF sob o n.º 83.731.927/0001-29, com sede na Rua Moura Brasil, nº 791, no Município e Comarca de Cunha Porã/SC, CEP 89890-000, representada por seu Gerente de Filial, ${fv('gerente','nome do gerente')}, brasileiro, inscrito no CPF sob o nº ${fv('cpfger','CPF')}, ${enderecoGerenteTxt()}.</p>
+  <p class="cl"><b>CREDORA: COOPERATIVA REGIONAL AURIVERDE</b>, pessoa jurídica de direito privado, de nacionalidade brasileira, inscrita no CNPJ/MF sob o n.º 83.731.927/0001-29, com sede na Rua Moura Brasil, nº 791, no Município e Comarca de Cunha Porã/SC, CEP 89890-000, representada por seu Gerente de Filial, ${fv('gerente','nome do gerente')}, brasileiro, inscrito no CPF sob o nº ${fv('cpfger','CPF')}, ${enderecoGerenteTxt()}.</p>
 
   <p class="cl">As partes acima qualificadas têm entre si justo e contratado a emissão da presente Cédula de Produto Rural com liquidação física, que se regerá pela Lei nº 8.929/1994, pela Resolução CMN nº 4.870/2020 e pelas cláusulas seguintes.</p>
 
@@ -1498,7 +1498,7 @@ function renderFinanceira(){
     <tr><td class="lab">1. Denominação</td><td>Cédula de Produto Rural com Liquidação <b>FINANCEIRA</b> (CPR Financeira), emitida na forma da Lei nº 8.929/1994.</td></tr>
     <tr><td class="lab">2. Número / emissão</td><td>Nº ${numCPR()}. Cunha Porã/SC, ${emissaoSpan()} de ${anoTxt()}.</td></tr>
     <tr><td class="lab">3. ${E.plural?'Emitentes':'Emitente'}</td><td>${gv('nome1')?`<span class="fillv">${esc(gv('nome1'))}</span>`:'<span class="emptyv">[nome]</span>'}, CPF nº ${fv('cpf1','CPF')}${ecEmit==='casado'?((gv('nome2')?` e <span class="fillv">${esc(gv('nome2'))}</span>`:' e <span class="emptyv">[cônjuge]</span>')+', CPF nº '+fv('cpf2','CPF')):''}, ${E.plural?'qualificados':E.qualif} no preâmbulo.</td></tr>
-    <tr><td class="lab">4. Credora</td><td>COOPERATIVA REGIONAL AURIVERDE, CNPJ nº 83.731.927/0001-29.</td></tr>
+    <tr><td class="lab">4. Credora</td><td>COOPERATIVA REGIONAL AURIVERDE, de nacionalidade brasileira, CNPJ nº 83.731.927/0001-29.</td></tr>
     <tr><td class="lab">5. Produto rural</td><td><b>${produto.toUpperCase()}</b> em grão, a granel, safra ${fv('safra','safra')}, no padrão de qualidade descrito no item 1.3.</td></tr>
     <tr><td class="lab">6. Quantidade referenciada</td><td>${gv('qtde_kg')?`<span class="fillv lc">${esc(gv('qtde_kg'))}</span>`:'<span class="emptyv">[kg]</span>'}, equivalentes a ${fv('qtde_sacas','sacas')} sacas de 60 kg.</td></tr>
     <tr><td class="lab">7. Local de produção</td><td>${imoveisItem7()}</td></tr>
@@ -1523,7 +1523,7 @@ function renderFinanceira(){
 
   <p class="cl pg-break"><b>${E.plural?'EMITENTES':'EMITENTE'}:</b> ${emit}.</p>
 
-  <p class="cl"><b>CREDORA: COOPERATIVA REGIONAL AURIVERDE</b>, pessoa jurídica de direito privado, inscrita no CNPJ/MF sob o n.º 83.731.927/0001-29, com sede na Rua Moura Brasil, nº 791, no Município e Comarca de Cunha Porã/SC, CEP 89890-000, representada por seu Gerente de Filial, ${fv('gerente','nome do gerente')}, brasileiro, inscrito no CPF sob o nº ${fv('cpfger','CPF')}, ${enderecoGerenteTxt()}.</p>
+  <p class="cl"><b>CREDORA: COOPERATIVA REGIONAL AURIVERDE</b>, pessoa jurídica de direito privado, de nacionalidade brasileira, inscrita no CNPJ/MF sob o n.º 83.731.927/0001-29, com sede na Rua Moura Brasil, nº 791, no Município e Comarca de Cunha Porã/SC, CEP 89890-000, representada por seu Gerente de Filial, ${fv('gerente','nome do gerente')}, brasileiro, inscrito no CPF sob o nº ${fv('cpfger','CPF')}, ${enderecoGerenteTxt()}.</p>
 
   <p class="cl">As partes acima qualificadas têm entre si justo e contratado a emissão da presente Cédula de Produto Rural com Liquidação Financeira, que se regerá pela Lei nº 8.929/1994, pela Resolução CMN nº 4.870/2020 e pelas cláusulas seguintes.</p>
 
